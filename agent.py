@@ -41,8 +41,8 @@ from observability import (
 )
 from tools import create_critical_bug, lookup_synthetic_faq
 
-TRIAGE_MODEL = "gemini-2.5-flash"
-RESOLUTION_MODEL = "gemini-2.5-pro"
+TRIAGE_MODEL = os.getenv("TRIAGE_MODEL", "gemini-2.5-flash")
+RESOLUTION_MODEL = os.getenv("RESOLUTION_MODEL", "gemini-2.5-pro")
 
 DEFAULT_SESSION_DB_URL = "sqlite+aiosqlite:///./synthetic_sessions.db"
 
