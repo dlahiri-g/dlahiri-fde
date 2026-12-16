@@ -40,7 +40,7 @@ flowchart LR
 │   └── synthetic_agent_spec.md
 ├── eval/
 │   ├── golden_dataset.test.json
-│   └── test_agent_eval.py
+│   └── test_eval.py
 └── terraform/
     ├── main.tf
     ├── variables.tf
@@ -59,21 +59,30 @@ uv sync
 uv run pytest eval/
 ```
 
-### 3. Local Interactive Playground
+### 3. Step-by-Step `agents-cli` Workflow
 Provide runtime credentials via environment or Secret Manager (never commit secrets):
 ```bash
 export GOOGLE_API_KEY="<your-gemini-api-key>"
+
+# 1) (Optional reference) Initialize a new ADK project scaffold
+agents-cli create synthetic-it-triage-agent -y
+
+# 2) Start the local interactive playground
 agents-cli playground
+
+# 3) Run agent inference evaluation and grade traces
+agents-cli eval run
+
+# 4) Deploy the agent runtime to Google Cloud
+agents-cli deploy
 ```
 
-### 4. Deploy via `agents-cli` and Terraform
-1. Provision Secret Manager and Cloud Run infrastructure:
-   ```bash
-   cd terraform
-   terraform init
-   terraform apply -var="project_id=<YOUR_GCP_PROJECT_ID>"
-   ```
-2. Add a Secret Manager secret version for `synthetic-agent-gemini-api-key`, then deploy the agent runtime:
-   ```bash
-   agents-cli deploy
-   ```
+### 4. Provision Infrastructure with Terraform (Local or Google Cloud Shell)
+You can run Terraform locally or directly in **Google Cloud Shell** (recommended if local security policy restricts third-party binaries):
+```bash
+cd terraform
+terraform init
+terraform plan -var="project_id=<YOUR_GCP_PROJECT_ID>"
+terraform apply -var="project_id=<YOUR_GCP_PROJECT_ID>"
+```
+Add a Secret Manager secret version for `synthetic-agent-gemini-api-key`, then deploy via `agents-cli deploy`.
