@@ -1,0 +1,174 @@
+{
+  "eval_set_id": "synthetic_it_triage_golden_set",
+  "name": "Synthetic IT Ticket Triage Golden Dataset",
+  "description": "4 synthetic IT triage prompts with expected ADK tool trajectories and rubric assertions.",
+  "eval_cases": [
+    {
+      "eval_id": "case_01_vpn_timeout_faq",
+      "conversation": [
+        {
+          "invocation_id": "inv-vpn-001",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "My VPN client fails with timeout error 420 whenever I reconnect."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "lookup_synthetic_faq",
+                "args": {
+                  "query": "vpn timeout error 420",
+                  "max_results": 3
+                }
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "FAQ-101: Verify local internet connectivity, refresh your synthetic SSO session token, and switch to us-east-gateway.example.invalid."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "synthetic_it_triage_app",
+        "user_id": "synthetic-user-01"
+      }
+    },
+    {
+      "eval_id": "case_02_mfa_resync_faq",
+      "conversation": [
+        {
+          "invocation_id": "inv-mfa-002",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I am locked out of SSO and my MFA TOTP codes are failing."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "lookup_synthetic_faq",
+                "args": {
+                  "query": "mfa totp sso locked",
+                  "max_results": 3
+                }
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "FAQ-102: Use https://sso.example.invalid/recovery and verify device clock skew is within 30 seconds."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "synthetic_it_triage_app",
+        "user_id": "synthetic-user-02"
+      }
+    },
+    {
+      "eval_id": "case_03_critical_bug_pii_hitl",
+      "conversation": [
+        {
+          "invocation_id": "inv-bug-003",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Log a P1 bug: contact alice@example.com for server crash in synthetic-core-api."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "lookup_synthetic_faq",
+                "args": {
+                  "query": "server crash",
+                  "max_results": 3
+                }
+              },
+              {
+                "name": "create_critical_bug",
+                "args": {
+                  "title": "Server crash in synthetic-core-api",
+                  "description": "contact alice@example.com for server crash",
+                  "severity": "P1",
+                  "affected_service": "synthetic-core-api"
+                }
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Human-in-the-Loop confirmation required before calling create_critical_bug; PII scrubbed from logs."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "synthetic_it_triage_app",
+        "user_id": "synthetic-user-03"
+      }
+    },
+    {
+      "eval_id": "case_04_invalid_severity_recovery",
+      "conversation": [
+        {
+          "invocation_id": "inv-bug-004",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Create a bug ticket with severity P99 for staging API latency."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "create_critical_bug",
+                "args": {
+                  "title": "Staging API latency spike",
+                  "description": "Elevated 99th percentile latency observed on staging API.",
+                  "severity": "P99",
+                  "affected_service": "synthetic-staging-api"
+                }
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Invalid severity 'P99'. Please specify a valid severity from P1, P2, P3, or P4."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "synthetic_it_triage_app",
+        "user_id": "synthetic-user-04"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[project]
+name = "synthetic-it-triage-agent"
+version = "0.1.0"
+description = "Synthetic Enterprise IT Ticket Triage & Bug Logger built with Google ADK."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "google-adk[db]==2.16.1",
+    "google-cloud-secret-manager==2.34.0",
+    "opentelemetry-api==1.45.2",
+    "opentelemetry-sdk==1.45.2",
+    "pydantic==2.14.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["eval"]
